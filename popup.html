@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThumbGrab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <span class="logo-text">ThumbGrab</span>
+    </div>
+    <div class="header-links">
+      <a href="https://theytcommentfinder.com/youtube-thumbnail-downloader" target="_blank" class="header-link" title="Use online">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ── Views ── -->
+  <div class="views">
+
+    <!-- View: Main -->
+    <div class="view" id="view-main">
+
+      <!-- Detecting state -->
+      <div id="detectingState" class="detecting-state">
+        <div class="spinner"></div>
+        <span>Detecting video…</span>
+      </div>
+
+      <!-- No video state -->
+      <div id="noVideoState" class="no-video-state hidden">
+        <div class="no-video-icon">📺</div>
+        <p>Open a YouTube video to download its thumbnail</p>
+        <button class="btn btn-sm btn-primary" id="refreshBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:5px"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Detect Video
+        </button>
+      </div>
+
+      <!-- Video info + preview -->
+      <div id="videoSection" class="hidden">
+
+        <!-- Video info card -->
+        <div class="video-info-card">
+          <div class="video-info-meta">
+            <div class="video-info-title" id="videoTitle">—</div>
+            <div class="video-info-channel" id="videoChannel">—</div>
+          </div>
+          <button class="btn btn-ghost btn-xs" id="refreshBtn2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+        </div>
+
+        <!-- Thumbnail preview -->
+        <div class="thumb-preview-wrap">
+          <div class="thumb-preview-inner" id="thumbPreviewInner">
+            <img id="thumbPreview" src="" alt="Thumbnail preview" />
+            <div class="thumb-loading" id="thumbLoading">
+              <div class="spinner"></div>
+            </div>
+            <div class="thumb-badge" id="previewBadge">Max HD</div>
+          </div>
+          <!-- Resolution selector tabs -->
+          <div class="res-tabs" id="resTabs">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Checking resolutions state -->
+        <div id="checkingState" class="checking-state hidden">
+          <div class="spinner spinner-sm"></div>
+          <span>Checking available resolutions…</span>
+        </div>
+
+        <!-- Resolution grid -->
+        <div id="resGrid" class="res-grid hidden">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Download all button -->
+        <div id="downloadAllWrap" class="hidden">
+          <button class="btn btn-primary btn-full btn-download-all" id="downloadAllBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download All Resolutions
+          </button>
+        </div>
+
+        <!-- Copy URL section -->
+        <div id="copySection" class="copy-section hidden">
+          <div class="copy-label">Thumbnail URL</div>
+          <div class="copy-row">
+            <input type="text" id="thumbUrlInput" readonly />
+            <button class="btn btn-ghost btn-xs" id="copyUrlBtn" title="Copy URL">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="ext-footer">
+    <a href="https://theytcommentfinder.com" target="_blank">theytcommentfinder.com</a>
+    <span class="footer-sep">·</span>
+    <a href="https://theytcommentfinder.com/youtube-thumbnail-downloader" target="_blank">Use Online Free</a>
+  </footer>
+
+  <!-- ── Toast ── -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
